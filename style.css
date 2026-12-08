@@ -1,0 +1,2578 @@
+/* ==========================================================================
+   XOXO GET NAILED — BOLD EDITORIAL FASHION + GLASSMORPHISM STYLESHEET
+   Colour Palette (Cherry Noir):
+   - Cherry Burgundy : #850E35  (Signature colour, booking CTAs, accents)
+   - Midnight Black  : #171515  (Dark bands, primary headings & ink)
+   - Warm Ivory      : #F7F2EB  (Main editorial background)
+   - Dusty Blush     : #DDB5BC  (Secondary sections, subtle accents)
+   - Espresso Brown  : #49332F  (Supporting body text and details)
+   - Metallic Silver : #C5C5C5  (Hairline borders and dividers)
+   ========================================================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+::selection {
+    background-color: #850E35;
+    color: #F7F2EB;
+}
+
+body {
+    background-color: #F7F2EB;
+    color: #171515;
+    font-family: "Plus Jakarta Sans", Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    overflow-x: hidden;
+}
+
+main {
+    overflow-x: hidden;
+}
+
+/* --- Live Scroll Progress Bar --- */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 3px;
+    z-index: 250;
+    background: linear-gradient(90deg, #850E35, #DDB5BC, #850E35);
+    transition: width 0.08s linear;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.bold-text {
+    font-weight: 700;
+}
+
+.italic-text {
+    font-style: italic;
+    color: #850E35;
+}
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 18px;
+    padding-right: 18px;
+}
+
+/* --- Preloader Splash Curtain (Swadishtam-inspired intro) --- */
+.preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 200;
+    background: radial-gradient(circle at 50% 45%, #49332F, #171515);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    transition: opacity 0.55s ease, visibility 0.55s ease;
+}
+
+.preloader.preloader-done {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.preloader-card {
+    text-align: center;
+    padding: 28px 36px;
+}
+
+.preloader-brand {
+    display: block;
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: #F7F2EB;
+    letter-spacing: 0.04em;
+}
+
+.preloader-sub {
+    display: block;
+    margin-top: 6px;
+    font-size: 13px;
+    color: #DDB5BC;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+/* --- Scroll-Reveal & Keyframe Animations --- */
+body.js-ready .reveal-item {
+    opacity: 0;
+    transform: translateY(34px) scale(0.97);
+    filter: blur(4px);
+    transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), filter 0.75s ease;
+}
+
+body.js-ready .reveal-left {
+    opacity: 0;
+    transform: translateX(-34px);
+    filter: blur(4px);
+    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), filter 0.8s ease;
+}
+
+body.js-ready .reveal-right {
+    opacity: 0;
+    transform: translateX(34px);
+    filter: blur(4px);
+    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), filter 0.8s ease;
+}
+
+body.js-ready .reveal-zoom {
+    opacity: 0;
+    transform: scale(0.92);
+    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.js-ready .reveal-item.is-visible,
+body.js-ready .reveal-left.is-visible,
+body.js-ready .reveal-right.is-visible,
+body.js-ready .reveal-zoom.is-visible {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+    filter: blur(0);
+}
+
+body.js-ready .pill-service-card:nth-of-type(2),
+body.js-ready .gallery-card:nth-of-type(2),
+body.js-ready .lune-row:nth-of-type(2),
+body.js-ready .policy-item:nth-of-type(2) {
+    transition-delay: 0.08s;
+}
+
+body.js-ready .pill-service-card:nth-of-type(3),
+body.js-ready .gallery-card:nth-of-type(3),
+body.js-ready .lune-row:nth-of-type(3),
+body.js-ready .policy-item:nth-of-type(3) {
+    transition-delay: 0.16s;
+}
+
+body.js-ready .pill-service-card:nth-of-type(4),
+body.js-ready .gallery-card:nth-of-type(4),
+body.js-ready .lune-row:nth-of-type(4),
+body.js-ready .policy-item:nth-of-type(4) {
+    transition-delay: 0.24s;
+}
+
+body.js-ready .gallery-card:nth-of-type(5),
+body.js-ready .lune-row:nth-of-type(5) {
+    transition-delay: 0.32s;
+}
+
+body.js-ready .gallery-card:nth-of-type(6) {
+    transition-delay: 0.4s;
+}
+
+@keyframes floatBadge {
+    0% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-7px);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+@keyframes textRiseReveal {
+    0% {
+        opacity: 0;
+        transform: translateY(105%);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes softFadeUp {
+    0% {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes glassTextShimmer {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.title-line-clip {
+    display: block;
+    overflow: hidden;
+}
+
+.title-line {
+    display: inline-block;
+    animation: textRiseReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.line-1 {
+    animation-delay: 0.45s;
+}
+
+.line-2 {
+    animation-delay: 0.62s;
+}
+
+.hero-fade-in {
+    animation: softFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.78s both;
+}
+
+.hero-fade-in-delay {
+    animation: softFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.94s both;
+}
+
+.text-shimmer {
+    background: linear-gradient(110deg, #DDB5BC 15%, #F7F2EB 48%, #DDB5BC 85%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: textRiseReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.62s both, glassTextShimmer 4.5s ease-in-out infinite;
+}
+
+.rotating-kicker {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #DDB5BC;
+    margin-bottom: 6px;
+}
+
+.rotating-text {
+    display: inline-block;
+    color: #F7F2EB;
+    background-color: rgba(133, 14, 53, 0.78);
+    padding: 2px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.rotating-text.text-switching {
+    opacity: 0;
+    transform: translateY(-6px);
+}
+
+/* Scroll-Triggered Text Tracking & Reveal */
+body.js-ready .section-title,
+body.js-ready .section-title-lg,
+body.js-ready .manifesto-heading,
+body.js-ready .mega-wordmark,
+body.js-ready .editorial-dropcap {
+    opacity: 0;
+    transform: translateY(24px);
+    letter-spacing: 0.06em;
+    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), letter-spacing 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.js-ready .section-title.is-visible,
+body.js-ready .section-title-lg.is-visible,
+body.js-ready .manifesto-heading.is-visible,
+body.js-ready .mega-wordmark.is-visible,
+body.js-ready .editorial-dropcap.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    letter-spacing: -0.01em;
+}
+
+.lookbook-title-light,
+.lookbook-desc-light {
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.look-text-fade {
+    opacity: 0;
+    transform: translateY(8px);
+}
+
+@keyframes marqueeSlide {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.float-anim {
+    animation: floatBadge 4.2s ease-in-out infinite;
+}
+
+.float-anim-slow {
+    animation: floatBadge 5.4s ease-in-out infinite;
+}
+
+/* --- Architectural Editorial Textures (Topcoat-inspired Section Rhythm) --- */
+.bg-grid {
+    background-color: #F7F2EB;
+    background-image:
+        radial-gradient(circle at 82% 22%, rgba(221, 181, 188, 0.45), transparent 42%),
+        radial-gradient(circle at 12% 78%, rgba(133, 14, 53, 0.12), transparent 36%),
+        linear-gradient(to right, rgba(197, 197, 197, 0.25) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(197, 197, 197, 0.25) 1px, transparent 1px);
+    background-size: auto, auto, 42px 42px, 42px 42px;
+}
+
+.bg-dots {
+    background-color: #F7F2EB;
+    background-image: radial-gradient(rgba(73, 51, 47, 0.16) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+.bg-diag {
+    background-color: #F7F2EB;
+    background-image: repeating-linear-gradient(
+        45deg,
+        rgba(221, 181, 188, 0.16) 0,
+        rgba(221, 181, 188, 0.16) 1px,
+        transparent 1px,
+        transparent 22px
+    );
+}
+
+.bg-dark-grid {
+    background-color: #171515;
+    background-image:
+        radial-gradient(circle at 85% 20%, rgba(133, 14, 53, 0.35), transparent 45%),
+        linear-gradient(to right, rgba(221, 181, 188, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(221, 181, 188, 0.08) 1px, transparent 1px);
+    background-size: auto, 44px 44px, 44px 44px;
+}
+
+/* --- Glassmorphism Surfaces & Glass Text Elements --- */
+.glass-panel {
+    background-color: rgba(247, 242, 235, 0.72);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 12px 30px rgba(23, 21, 21, 0.08);
+    border-radius: 10px;
+}
+
+.glass-text-box {
+    background-color: rgba(255, 255, 255, 0.48);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 10px 26px rgba(23, 21, 21, 0.06);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 22px;
+}
+
+.glass-text-dark {
+    background-color: rgba(247, 242, 235, 0.08);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(221, 181, 188, 0.35);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 12px 30px rgba(0, 0, 0, 0.28);
+    border-radius: 12px;
+    padding: 26px;
+}
+
+.glass-word {
+    display: inline-block;
+    font-style: italic;
+    color: #850E35;
+    background-color: rgba(255, 255, 255, 0.62);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(133, 14, 53, 0.28);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    padding: 2px 14px;
+    border-radius: 8px;
+}
+
+.glass-inline-tag {
+    display: inline-block;
+    color: #850E35;
+    background-color: rgba(221, 181, 188, 0.36);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(133, 14, 53, 0.25);
+    padding: 2px 10px;
+    border-radius: 6px;
+}
+
+.glass-text-pill {
+    display: inline-block;
+    background-color: rgba(247, 242, 235, 0.16);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(247, 242, 235, 0.45);
+    color: #DDB5BC;
+    padding: 2px 12px;
+    border-radius: 6px;
+}
+
+.dark-glass-box {
+    background-color: rgba(247, 242, 235, 0.08);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(221, 181, 188, 0.28);
+    border-radius: 10px;
+    padding: 22px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 10px 26px rgba(0, 0, 0, 0.25);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.dark-glass-box:hover {
+    transform: translateY(-4px);
+    border-color: #DDB5BC;
+}
+
+.glass-light {
+    background-color: rgba(247, 242, 235, 0.68);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 10px;
+    padding: 24px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 10px 26px rgba(73, 51, 47, 0.12);
+    transition: transform 0.3s ease;
+}
+
+.glass-light:hover {
+    transform: translateY(-5px);
+}
+
+/* --- Announcement Strip --- */
+.announcement-bar {
+    background-color: #171515;
+    color: #F7F2EB;
+    border-bottom: 1px solid #49332F;
+    font-size: 13px;
+    padding: 10px 0;
+}
+
+.announcement-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: flex-start;
+}
+
+.announcement-link {
+    color: #DDB5BC;
+    font-weight: 600;
+    border-bottom: 1px solid #DDB5BC;
+    transition: color 0.2s ease;
+}
+
+.announcement-link:hover {
+    color: #F7F2EB;
+}
+
+/* --- Frosted Glass Sticky Header & Mobile-First Navbar --- */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: rgba(247, 242, 235, 0.82);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(197, 197, 197, 0.65);
+    box-shadow: 0 4px 18px rgba(23, 21, 21, 0.06);
+    transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.site-header.header-scrolled {
+    background-color: rgba(247, 242, 235, 0.94);
+    backdrop-filter: blur(22px);
+    box-shadow: 0 10px 28px rgba(23, 21, 21, 0.12);
+}
+
+.navbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    gap: 12px;
+}
+
+.brand-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-logo {
+    width: 44px;
+    height: 44px;
+    border: 1px solid #C5C5C5;
+    border-radius: 6px;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-name {
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #171515;
+}
+
+.brand-sub {
+    font-size: 12px;
+    color: #49332F;
+    letter-spacing: 0.04em;
+}
+
+.menu-toggle {
+    background-color: #171515;
+    color: #F7F2EB;
+    border: 1px solid #171515;
+    padding: 10px 16px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.menu-toggle:hover {
+    background-color: #850E35;
+    border-color: #850E35;
+}
+
+.main-nav {
+    display: none;
+    width: 100%;
+    border-top: 1px solid #C5C5C5;
+    padding-top: 14px;
+    padding-bottom: 6px;
+}
+
+.main-nav.nav-open {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.nav-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.nav-link {
+    display: inline-block;
+    font-size: 15px;
+    font-weight: 500;
+    color: #49332F;
+    padding: 6px 2px;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #850E35;
+    border-bottom-color: #850E35;
+}
+
+.nav-cta {
+    display: inline-block;
+    background-color: #850E35;
+    color: #F7F2EB;
+    padding: 11px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 6px;
+    text-align: center;
+    transition: background-color 0.2s ease;
+}
+
+.nav-cta:hover {
+    background-color: #171515;
+}
+
+/* --- Typography & Shared Section Rules --- */
+.editorial-tag {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #850E35;
+    margin-bottom: 10px;
+}
+
+.tag-blush {
+    color: #DDB5BC;
+}
+
+.tag-ivory {
+    color: #F7F2EB;
+}
+
+.hero-title {
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.06;
+    color: #171515;
+    margin-bottom: 16px;
+}
+
+.hero-lead {
+    font-size: 16px;
+    color: #49332F;
+    max-width: 34em;
+    margin-bottom: 0;
+}
+
+.hero-lead::first-line {
+    font-weight: 600;
+    color: #171515;
+}
+
+.section-title {
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #171515;
+}
+
+.body-paragraph {
+    font-size: 16px;
+    color: #49332F;
+    max-width: 34em;
+    margin-bottom: 16px;
+}
+
+.section-block {
+    padding: 56px 0;
+}
+
+.section-header-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 28px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #C5C5C5;
+}
+
+.text-link {
+    font-size: 15px;
+    font-weight: 600;
+    color: #850E35;
+    transition: color 0.2s ease;
+}
+
+.text-link:hover {
+    color: #171515;
+}
+
+/* --- Buttons --- */
+.cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.btn-primary,
+.btn-glass,
+.btn-ivory,
+.btn-outline-ivory {
+    display: inline-block;
+    padding: 13px 22px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: center;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-primary {
+    background-color: #850E35;
+    color: #F7F2EB;
+    border: 1px solid #850E35;
+    box-shadow: 0 6px 18px rgba(133, 14, 53, 0.25);
+}
+
+.btn-primary:hover {
+    background-color: #171515;
+    border-color: #171515;
+}
+
+.btn-primary:active {
+    background-color: #49332F;
+}
+
+.btn-glass {
+    background-color: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(12px);
+    color: #171515;
+    border: 1px solid rgba(23, 21, 21, 0.35);
+}
+
+.btn-glass:hover {
+    background-color: #171515;
+    color: #F7F2EB;
+    border-color: #171515;
+}
+
+.btn-ivory {
+    background-color: #F7F2EB;
+    color: #171515;
+    border: 1px solid #F7F2EB;
+}
+
+.btn-ivory:hover {
+    background-color: #DDB5BC;
+    border-color: #DDB5BC;
+}
+
+.btn-outline-ivory {
+    background-color: rgba(247, 242, 235, 0.12);
+    backdrop-filter: blur(10px);
+    color: #F7F2EB;
+    border: 1px solid rgba(247, 242, 235, 0.7);
+}
+
+.btn-outline-ivory:hover {
+    background-color: #171515;
+    border-color: #171515;
+}
+
+/* --- Hero Section, Glass Chips & Overlapping Photo Frames --- */
+.hero-section {
+    padding: 36px 0 56px 0;
+    border-bottom: 1px solid #C5C5C5;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    align-items: center;
+}
+
+.glass-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.glass-chip {
+    background-color: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(133, 14, 53, 0.25);
+    color: #171515;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 999px;
+}
+
+.hero-glass-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 26px;
+    padding: 14px;
+    background-color: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(23, 21, 21, 0.06);
+}
+
+.hero-stat-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.hero-stat-val {
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #850E35;
+    line-height: 1.1;
+}
+
+.hero-stat-lbl {
+    font-size: 12px;
+    color: #49332F;
+}
+
+.hero-visual-wrap {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.hero-visual {
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    padding: 10px;
+    background: linear-gradient(135deg, #171515, #49332F);
+    border-radius: 14px;
+    box-shadow: 0 20px 44px rgba(23, 21, 21, 0.22);
+}
+
+.hero-image {
+    width: 100%;
+    height: 390px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.hero-photo-glass-caption {
+    position: absolute;
+    left: 22px;
+    right: 22px;
+    bottom: 22px;
+    background-color: rgba(23, 21, 21, 0.56);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: #F7F2EB;
+}
+
+.glass-caption-kicker {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #DDB5BC;
+}
+
+.glass-caption-text {
+    display: block;
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: #F7F2EB;
+}
+
+.floating-glass-badge,
+.floating-glass-card {
+    background-color: rgba(247, 242, 235, 0.82);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 10px;
+    padding: 12px 16px;
+    box-shadow: 0 12px 28px rgba(23, 21, 21, 0.16);
+}
+
+.floating-glass-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.mini-thumb {
+    width: 54px;
+    height: 54px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid #C5C5C5;
+}
+
+.badge-kicker {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #850E35;
+}
+
+.badge-title {
+    display: block;
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: #171515;
+    line-height: 1.15;
+}
+
+.page-hero {
+    padding: 42px 0 34px 0;
+    border-bottom: 1px solid #C5C5C5;
+}
+
+/* --- Animated Cherry Burgundy Signature Marquee Ribbon --- */
+.specialty-ribbon {
+    background: linear-gradient(90deg, #850E35, #49332F, #850E35);
+    color: #F7F2EB;
+    padding: 14px 0;
+    overflow: hidden;
+}
+
+.marquee-viewport {
+    width: 100%;
+    overflow: hidden;
+}
+
+.marquee-track {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    width: max-content;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    animation: marqueeSlide 22s linear infinite;
+}
+
+.ribbon-dot {
+    color: #DDB5BC;
+}
+
+/* --- Manifesto Band (Midnight Black + Dark Glass) --- */
+.manifesto-band {
+    color: #F7F2EB;
+    padding: 58px 0;
+}
+
+.manifesto-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    align-items: center;
+}
+
+.manifesto-heading {
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.25;
+    color: #F7F2EB;
+    max-width: 24em;
+    margin-bottom: 12px;
+}
+
+.manifesto-sub {
+    font-size: 15px;
+    color: #C5C5C5;
+    max-width: 34em;
+}
+
+.manifesto-stats {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+}
+
+.stat-number {
+    display: block;
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: #DDB5BC;
+}
+
+.stat-caption {
+    font-size: 14px;
+    color: #F7F2EB;
+}
+
+/* --- Service Cards Grid with Real Photography --- */
+.cards-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.service-card {
+    background-color: rgba(247, 242, 235, 0.88);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(197, 197, 197, 0.85);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 10px 26px rgba(23, 21, 21, 0.07);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.service-card:hover {
+    border-color: #850E35;
+    transform: translateY(-6px);
+    box-shadow: 0 16px 34px rgba(133, 14, 53, 0.18);
+}
+
+.card-highlight {
+    background-color: rgba(221, 181, 188, 0.78);
+    border-color: #850E35;
+}
+
+.card-media-wrap {
+    position: relative;
+}
+
+.card-photo {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+}
+
+.card-index-pill {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background-color: rgba(23, 21, 21, 0.72);
+    backdrop-filter: blur(10px);
+    color: #F7F2EB;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.photo-glass-title-bar {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    background-color: rgba(23, 21, 21, 0.62);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    border-radius: 8px;
+    padding: 8px 12px;
+}
+
+.glass-bar-title {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #F7F2EB;
+    letter-spacing: 0.03em;
+}
+
+.card-body {
+    padding: 20px;
+}
+
+.card-index {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #850E35;
+    letter-spacing: 0.08em;
+    margin-bottom: 10px;
+}
+
+.card-title {
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #171515;
+    margin-bottom: 10px;
+}
+
+.card-copy {
+    font-size: 15px;
+    color: #49332F;
+    max-width: 34em;
+    margin-bottom: 14px;
+}
+
+.card-price {
+    font-size: 16px;
+    font-weight: 700;
+    color: #850E35;
+    margin-bottom: 12px;
+}
+
+.strike-note {
+    font-weight: 400;
+    color: #49332F;
+    font-size: 14px;
+}
+
+.card-link {
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 700;
+    color: #171515;
+    border-bottom: 1px solid #850E35;
+    padding-bottom: 2px;
+    transition: color 0.2s ease;
+}
+
+.card-link:hover {
+    color: #850E35;
+}
+
+/* --- Lookbook Section & Interactive Glass Slider --- */
+.lookbook-section {
+    border-top: 1px solid #C5C5C5;
+    border-bottom: 1px solid #C5C5C5;
+}
+
+.lookbook-counter,
+.gallery-count,
+.rating-pill {
+    font-size: 14px;
+    font-weight: 700;
+    color: #171515;
+}
+
+.lookbook-frame {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 20px;
+}
+
+.lookbook-img {
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #C5C5C5;
+    transition: opacity 0.25s ease;
+}
+
+.lookbook-img.look-fade {
+    opacity: 0.35;
+}
+
+.lookbook-details {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.lookbook-title {
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #171515;
+    margin-bottom: 12px;
+}
+
+.lookbook-desc {
+    font-size: 16px;
+    color: #49332F;
+    max-width: 34em;
+    margin-bottom: 16px;
+}
+
+.lookbook-price {
+    font-size: 17px;
+    font-weight: 700;
+    color: #850E35;
+    margin-bottom: 20px;
+}
+
+.lookbook-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.helper-note {
+    font-size: 13px;
+    color: #49332F;
+}
+
+/* --- Booking Steps --- */
+.steps-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+}
+
+.step-card {
+    padding: 24px;
+    border-top: 3px solid #850E35;
+}
+
+.step-number {
+    display: inline-block;
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #850E35;
+    margin-bottom: 6px;
+}
+
+.step-title {
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #171515;
+    margin-bottom: 8px;
+}
+
+.step-copy {
+    font-size: 15px;
+    color: #49332F;
+    max-width: 34em;
+}
+
+/* --- Dusty Blush Glass Experience Band --- */
+.reviews-band {
+    background: linear-gradient(135deg, #DDB5BC, #EBD0D5);
+    padding: 58px 0;
+    border-top: 1px solid #C5C5C5;
+}
+
+.reviews-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+}
+
+.review-card {
+    position: relative;
+}
+
+.watermark-quote {
+    position: absolute;
+    top: 10px;
+    right: 18px;
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-size: 56px;
+    line-height: 1;
+    color: rgba(133, 14, 53, 0.22);
+}
+
+.review-quote {
+    font-size: 15px;
+    color: #49332F;
+    max-width: 34em;
+    margin-bottom: 12px;
+}
+
+.review-author {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #850E35;
+}
+
+/* --- Cherry Burgundy Split CTA Banner --- */
+.cta-banner {
+    background: linear-gradient(135deg, #850E35, #49332F);
+    color: #F7F2EB;
+    padding: 56px 0;
+}
+
+.cta-split {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    align-items: center;
+}
+
+.cta-glass-panel {
+    background-color: rgba(247, 242, 235, 0.12);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(247, 242, 235, 0.35);
+    border-radius: 12px;
+    padding: 28px;
+}
+
+.cta-banner-title {
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #F7F2EB;
+    margin-bottom: 10px;
+}
+
+.cta-banner-copy {
+    font-size: 16px;
+    color: #DDB5BC;
+    max-width: 34em;
+    margin-bottom: 18px;
+}
+
+.cta-photo-frame {
+    position: relative;
+    border: 1px solid rgba(247, 242, 235, 0.45);
+    padding: 8px;
+    border-radius: 12px;
+    background-color: rgba(23, 21, 21, 0.35);
+}
+
+.cta-photo {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* --- About Page Specifics --- */
+.split-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    align-items: center;
+}
+
+.split-media {
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    padding: 10px;
+    border-radius: 14px;
+    background-color: #DDB5BC;
+    box-shadow: 0 16px 36px rgba(23, 21, 21, 0.14);
+}
+
+.editorial-photo {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.split-copy {
+    padding: 28px;
+}
+
+.editorial-dropcap {
+    font-size: 16px;
+    color: #171515;
+    max-width: 34em;
+    margin-bottom: 16px;
+}
+
+.editorial-dropcap::first-letter {
+    float: left;
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 0.9;
+    padding-right: 10px;
+    color: #850E35;
+}
+
+.editorial-dropcap + .body-paragraph {
+    clear: left;
+}
+
+.pillars-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+}
+
+.pillar-title {
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #DDB5BC;
+    margin-bottom: 10px;
+}
+
+.pillar-copy {
+    font-size: 15px;
+    color: #F7F2EB;
+    max-width: 34em;
+}
+
+/* --- FAQ Accordion --- */
+.faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.faq-item {
+    border-radius: 8px;
+}
+
+.faq-question {
+    width: 100%;
+    background-color: transparent;
+    border: none;
+    padding: 18px;
+    text-align: left;
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #171515;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.faq-question:hover {
+    color: #850E35;
+}
+
+.faq-answer {
+    display: none;
+    padding: 0 18px 18px 18px;
+    color: #49332F;
+    max-width: 38em;
+}
+
+.faq-item.faq-open .faq-answer {
+    display: block;
+}
+
+.faq-item.faq-open {
+    border-color: #850E35;
+}
+
+/* --- Services Dotted Menu, Table & Filterable Gallery --- */
+.dotted-menu-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.dotted-menu-card {
+    padding: 24px;
+}
+
+.menu-line {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.menu-name {
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-size: 21px;
+    font-weight: 700;
+    color: #171515;
+}
+
+.menu-dots {
+    flex-grow: 1;
+    border-bottom: 2px dotted #850E35;
+}
+
+.menu-price {
+    font-weight: 700;
+    color: #850E35;
+}
+
+.menu-meta {
+    font-size: 14px;
+    font-style: italic;
+    color: #49332F;
+    margin-bottom: 16px;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #171515;
+    border-radius: 8px;
+    background-color: rgba(247, 242, 235, 0.9);
+}
+
+.price-table,
+.hours-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 15px;
+}
+
+.price-table th,
+.price-table td,
+.hours-table th,
+.hours-table td {
+    padding: 14px 16px;
+    border: 1px solid #C5C5C5;
+}
+
+.price-table thead th,
+.hours-table thead th {
+    background-color: #171515;
+    color: #F7F2EB;
+    font-weight: 600;
+}
+
+.price-table tbody tr:nth-of-type(even) {
+    background-color: rgba(221, 181, 188, 0.45);
+}
+
+.price-table tfoot td {
+    background-color: #F7F2EB;
+    color: #49332F;
+    font-size: 14px;
+    font-style: italic;
+}
+
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.filter-btn {
+    background-color: rgba(255, 255, 255, 0.68);
+    backdrop-filter: blur(10px);
+    color: #171515;
+    border: 1px solid #171515;
+    padding: 10px 16px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.filter-btn:hover,
+button.filter-btn.active {
+    background-color: #850E35;
+    border-color: #850E35;
+    color: #F7F2EB;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.gallery-card {
+    overflow: hidden;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.gallery-card:hover {
+    border-color: #850E35;
+    transform: translateY(-6px);
+    box-shadow: 0 16px 34px rgba(133, 14, 53, 0.18);
+}
+
+.gallery-card.hidden-card {
+    display: none;
+}
+
+.gallery-photo-wrap {
+    position: relative;
+}
+
+.gallery-img {
+    width: 100%;
+    height: 290px;
+    object-fit: cover;
+}
+
+.gallery-glass-badge {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    background-color: rgba(23, 21, 21, 0.72);
+    backdrop-filter: blur(12px);
+    color: #F7F2EB;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 6px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.gallery-info {
+    padding: 18px;
+}
+
+.gallery-title {
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #171515;
+    margin-bottom: 8px;
+}
+
+.gallery-note {
+    font-size: 15px;
+    color: #49332F;
+    margin-bottom: 12px;
+}
+
+.care-box {
+    padding: 24px 28px;
+}
+
+.care-list {
+    padding-left: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 34em;
+    color: #49332F;
+}
+
+/* --- Contact Page & Form --- */
+.contact-grid,
+.booking-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+}
+
+.contact-card,
+.contact-form,
+.summary-box {
+    padding: 26px;
+}
+
+.contact-details-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+    color: #171515;
+    font-weight: 500;
+}
+
+.hours-table {
+    margin-bottom: 18px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #171515;
+    margin-bottom: 6px;
+}
+
+.form-input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #C5C5C5;
+    border-radius: 6px;
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #171515;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+.form-color {
+    width: 64px;
+    height: 40px;
+    border: 1px solid #C5C5C5;
+    background-color: #FFFFFF;
+    padding: 2px;
+    cursor: pointer;
+}
+
+.radio-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+}
+
+.radio-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid #C5C5C5;
+    background-color: rgba(255, 255, 255, 0.65);
+    border-radius: 6px;
+    padding: 10px 12px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #171515;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: #49332F;
+    cursor: pointer;
+}
+
+.form-feedback {
+    font-size: 14px;
+    font-weight: 600;
+    color: #850E35;
+    margin-bottom: 14px;
+}
+
+.summary-box {
+    margin-top: 20px;
+    border-color: #850E35;
+}
+
+.summary-heading {
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #171515;
+    margin-bottom: 10px;
+}
+
+.summary-placeholder {
+    font-size: 15px;
+    color: #49332F;
+}
+
+.summary-item {
+    font-size: 15px;
+    color: #171515;
+    padding: 6px 0;
+    border-bottom: 1px solid #C5C5C5;
+}
+
+/* --- Sticky Mobile Bottom CTA Bar --- */
+.sticky-cta {
+    display: block;
+    position: sticky;
+    bottom: 0;
+    z-index: 90;
+    background-color: rgba(133, 14, 53, 0.94);
+    backdrop-filter: blur(12px);
+    color: #F7F2EB;
+    padding: 13px 18px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 700;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    transition: background-color 0.2s ease;
+}
+
+.sticky-cta:hover {
+    background-color: #171515;
+}
+
+/* --- Editorial Footer --- */
+.site-footer {
+    color: #F7F2EB;
+    padding: 52px 0 42px 0;
+    border-top: 3px solid #850E35;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid #49332F;
+}
+
+.footer-logo-title {
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #DDB5BC;
+    margin-bottom: 10px;
+}
+
+.footer-tagline {
+    font-size: 15px;
+    color: #C5C5C5;
+    max-width: 30em;
+}
+
+.footer-heading {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #DDB5BC;
+    margin-bottom: 12px;
+}
+
+.footer-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 15px;
+    color: #F7F2EB;
+}
+
+.footer-list a:hover {
+    color: #DDB5BC;
+}
+
+.footer-bottom {
+    padding-top: 20px;
+}
+
+.footer-note {
+    font-size: 13px;
+    color: #C5C5C5;
+}
+
+/* ==========================================================================
+   FULL-BLEED HERO + LIQUID GLASS WIDGET + REVERIE/LUNE/NAIL-LAB SECTIONS
+   ========================================================================== */
+.fullbleed-hero {
+    position: relative;
+    background-image: url("images/hero-cherry.jpg");
+    background-size: cover;
+    background-position: 62% 28%;
+    color: #F7F2EB;
+    padding: 54px 0 64px 0;
+    overflow: hidden;
+}
+
+.hero-scrim {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(110deg, rgba(23, 21, 21, 0.86) 0%, rgba(73, 51, 47, 0.68) 52%, rgba(23, 21, 21, 0.45) 100%);
+    z-index: 1;
+}
+
+.fullbleed-hero-inner {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    align-items: center;
+}
+
+.glass-chip-dark {
+    background-color: rgba(247, 242, 235, 0.16);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(247, 242, 235, 0.35);
+    color: #F7F2EB;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 13px;
+    border-radius: 999px;
+}
+
+.fullbleed-title {
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-size: 44px;
+    font-weight: 700;
+    line-height: 0.98;
+    color: #F7F2EB;
+    letter-spacing: -0.02em;
+    margin-bottom: 18px;
+}
+
+.italic-ivory {
+    font-style: italic;
+    color: #DDB5BC;
+}
+
+.hero-glass-note {
+    background-color: rgba(23, 21, 21, 0.48);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(247, 242, 235, 0.28);
+    border-radius: 12px;
+    padding: 16px 18px;
+    max-width: 32em;
+    margin-bottom: 20px;
+    color: #F7F2EB;
+}
+
+/* Nail Room Style Floating Liquid-Glass Widget */
+.liquid-glass-widget {
+    background-color: rgba(247, 242, 235, 0.22);
+    backdrop-filter: blur(22px);
+    border: 1px solid rgba(255, 255, 255, 0.48);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 22px 44px rgba(0, 0, 0, 0.32);
+    border-radius: 24px;
+    padding: 22px;
+    color: #F7F2EB;
+}
+
+.widget-top-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.widget-avatar {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.8);
+}
+
+.widget-pill {
+    display: inline-block;
+    background-color: rgba(247, 242, 235, 0.88);
+    color: #850E35;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 4px;
+}
+
+.widget-title {
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #F7F2EB;
+    line-height: 1.1;
+}
+
+.widget-sub {
+    font-size: 13px;
+    color: #DDB5BC;
+}
+
+.widget-meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 14px;
+    background-color: rgba(23, 21, 21, 0.32);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 14px;
+    margin-bottom: 16px;
+}
+
+.widget-meta-lbl {
+    display: block;
+    font-size: 11px;
+    color: #DDB5BC;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.widget-meta-val {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    color: #F7F2EB;
+}
+
+.widget-book-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    background-color: #850E35;
+    color: #F7F2EB;
+    padding: 13px 18px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    transition: background-color 0.2s ease;
+}
+
+.widget-book-btn:hover {
+    background-color: #171515;
+}
+
+.widget-footnote {
+    text-align: center;
+    font-size: 12px;
+    color: #F7F2EB;
+    margin-top: 10px;
+}
+
+/* Reverie Meet-The-Studio Card & Photo Stack */
+.reverie-about-card {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 26px;
+    border-radius: 20px;
+    align-items: center;
+}
+
+.reverie-photo-stack {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.stacked-photo {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 10px 24px rgba(23, 21, 21, 0.12);
+}
+
+/* Reverie Overlapping Pill Service Cards */
+.section-header-center {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.section-title-lg {
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #171515;
+}
+
+.pill-cards-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+}
+
+.pill-service-card {
+    text-align: center;
+    background-color: rgba(247, 242, 235, 0.78);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 18px;
+    padding: 14px 14px 20px 14px;
+    box-shadow: 0 10px 26px rgba(23, 21, 21, 0.08);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.pill-service-card:hover {
+    transform: translateY(-6px);
+    border-color: #850E35;
+}
+
+.pill-photo-box {
+    position: relative;
+    margin-bottom: 22px;
+}
+
+.pill-photo {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+.overlapping-glass-pill {
+    position: absolute;
+    left: 50%;
+    bottom: -14px;
+    transform: translateX(-50%);
+    background-color: rgba(247, 242, 235, 0.88);
+    backdrop-filter: blur(14px);
+    border: 1px solid #171515;
+    color: #171515;
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.pill-cherry {
+    background-color: rgba(133, 14, 53, 0.92);
+    color: #F7F2EB;
+    border-color: rgba(255, 255, 255, 0.65);
+}
+
+.pill-card-title {
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #171515;
+    margin-bottom: 4px;
+}
+
+.pill-card-sub {
+    font-size: 14px;
+    font-weight: 600;
+    color: #850E35;
+}
+
+/* LUNE Staggered Editorial Price List */
+.black-label-tag {
+    display: inline-block;
+    background-color: #171515;
+    color: #F7F2EB;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+}
+
+.lune-pricelist-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    align-items: center;
+}
+
+.lune-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.lune-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 16px 18px;
+}
+
+.lune-num {
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #850E35;
+}
+
+.lune-text {
+    flex-grow: 1;
+}
+
+.lune-name {
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #171515;
+}
+
+.lune-desc {
+    font-size: 14px;
+    color: #49332F;
+}
+
+.lune-price {
+    font-weight: 700;
+    font-size: 16px;
+    color: #850E35;
+    white-space: nowrap;
+}
+
+.lune-side-media {
+    position: relative;
+}
+
+.lune-side-img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid #171515;
+}
+
+.lune-glass-strips {
+    position: absolute;
+    left: -10px;
+    bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+}
+
+.stagger-glass-strip {
+    background-color: rgba(247, 242, 235, 0.88);
+    backdrop-filter: blur(12px);
+    color: #171515;
+    padding: 7px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-left: 4px solid #850E35;
+}
+
+.strip-short {
+    margin-left: 16px;
+}
+
+/* Dark Glass Lookbook + LUNE 6-Photo Work Strip */
+.inspo-dark-section {
+    padding: 58px 0;
+    color: #F7F2EB;
+}
+
+.dark-glass-panel {
+    background-color: rgba(247, 242, 235, 0.09);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(221, 181, 188, 0.35);
+    border-radius: 16px;
+}
+
+.lookbook-title-light {
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: #F7F2EB;
+    margin-bottom: 12px;
+}
+
+.lookbook-desc-light {
+    font-size: 16px;
+    color: #DDB5BC;
+    max-width: 34em;
+    margin-bottom: 16px;
+}
+
+.lookbook-price-light {
+    font-size: 17px;
+    font-weight: 700;
+    color: #F7F2EB;
+    margin-bottom: 20px;
+}
+
+.helper-note-light {
+    font-size: 13px;
+    color: #C5C5C5;
+}
+
+.our-work-strip {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 28px;
+}
+
+.strip-thumb {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid rgba(221, 181, 188, 0.35);
+    transition: transform 0.25s ease;
+}
+
+.strip-thumb:hover {
+    transform: translateY(-4px);
+}
+
+/* Reverie Hours, Location & Policies */
+.reverie-info-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-bottom: 16px;
+}
+
+.reverie-box {
+    padding: 24px;
+    text-align: center;
+    border-radius: 16px;
+}
+
+.reverie-box-heading {
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #850E35;
+    margin-bottom: 10px;
+}
+
+.reverie-box-line {
+    font-size: 15px;
+    color: #171515;
+    margin-bottom: 4px;
+}
+
+.reverie-box-note {
+    font-size: 13px;
+    color: #49332F;
+    margin-top: 6px;
+}
+
+.reverie-contact-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+    padding: 14px 20px;
+    border-radius: 999px;
+    margin-bottom: 40px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #171515;
+}
+
+.bar-item:hover {
+    color: #850E35;
+}
+
+.policies-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+.policy-item {
+    padding: 20px;
+    border-radius: 14px;
+}
+
+.policy-title {
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-size: 21px;
+    font-weight: 700;
+    color: #850E35;
+    margin-bottom: 6px;
+}
+
+.policy-copy {
+    font-size: 14px;
+    color: #49332F;
+}
+
+/* The Nail Lab Inspired Oversized Dusty Blush Editorial Footer */
+.oversized-footer {
+    background-color: #DDB5BC;
+    color: #171515;
+    padding: 46px 0 34px 0;
+    border-top: 2px solid #171515;
+}
+
+.footer-top-row {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    align-items: flex-start;
+    margin-bottom: 24px;
+}
+
+.footer-eyebrow {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #49332F;
+}
+
+.mega-wordmark {
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    font-size: 46px;
+    font-weight: 700;
+    line-height: 0.95;
+    color: #171515;
+    margin-bottom: 26px;
+    letter-spacing: -0.02em;
+}
+
+.mega-subword {
+    color: #850E35;
+    font-style: italic;
+}
+
+.oversized-footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(23, 21, 21, 0.25);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.footer-inline-nav,
+.footer-inline-social {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.footer-inline-nav a:hover,
+.footer-inline-social a:hover {
+    color: #850E35;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (MOBILE-FIRST: 768px & 1024px)
+   ========================================================================== */
+@media (min-width: 768px) {
+    .announcement-inner {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .menu-toggle {
+        display: none;
+    }
+
+    .main-nav {
+        display: flex;
+        width: auto;
+        border-top: none;
+        padding-top: 0;
+        padding-bottom: 0;
+        flex-direction: row;
+        align-items: center;
+        gap: 24px;
+    }
+
+    .nav-list {
+        flex-direction: row;
+        gap: 22px;
+    }
+
+    .hero-title {
+        font-size: 46px;
+    }
+
+    .fullbleed-hero {
+        padding: 84px 0 92px 0;
+    }
+
+    .fullbleed-title {
+        font-size: 64px;
+    }
+
+    .fullbleed-hero-inner {
+        grid-template-columns: 1.2fr 0.85fr;
+    }
+
+    .reverie-about-card,
+    .lune-pricelist-grid,
+    .reverie-info-grid,
+    .policies-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .pill-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .our-work-strip {
+        grid-template-columns: repeat(6, 1fr);
+    }
+
+    .footer-top-row,
+    .oversized-footer-links {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .mega-wordmark {
+        font-size: 86px;
+    }
+
+    .section-title,
+    .manifesto-heading,
+    .cta-banner-title {
+        font-size: 28px;
+    }
+
+    .section-header-row {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-end;
+    }
+
+    .hero-grid,
+    .split-grid,
+    .lookbook-frame,
+    .contact-grid,
+    .booking-layout,
+    .dotted-menu-grid,
+    .cta-split {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .hero-image {
+        height: 460px;
+    }
+
+    .badge-top-right {
+        position: absolute;
+        top: -14px;
+        right: -12px;
+    }
+
+    .badge-bottom-left {
+        position: absolute;
+        bottom: -16px;
+        left: -16px;
+    }
+
+    .manifesto-stats,
+    .steps-grid,
+    .reviews-grid,
+    .pillars-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .cards-grid,
+    .gallery-grid,
+    .radio-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-grid {
+        grid-template-columns: 1.4fr 0.8fr 1fr;
+    }
+
+    .sticky-cta {
+        display: none;
+    }
+}
+
+@media (min-width: 1024px) {
+    .manifesto-grid {
+        grid-template-columns: 1.05fr 1.35fr;
+    }
+
+    .pill-cards-grid,
+    .cards-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
